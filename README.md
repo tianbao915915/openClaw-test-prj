@@ -1,30 +1,64 @@
-# Weather CLI Tool
+# 🌤️ Weather CLI Tool - 天气查询工具
 
-一个简单易用的命令行天气查询工具。
+一个简单易用的命令行和 Web UI 双版本天气查询工具。
 
-## 功能特性
+## ✨ 项目介绍
+
+本项目提供两种使用方式：
+
+- **CLI 版本**: 轻量级命令行工具，适合终端用户
+- **Web UI 版本**: 现代美观的 Web 界面，适合浏览器访问
+
+## 🛠️ 功能特性
 
 - 🌤️ 查询任意城市天气（支持中文和英文城市名）
 - 📊 显示温度、湿度、风速、天气状况
-- 📜 历史查询记录（自动保存最近20条）
+- 📜 历史查询记录（自动保存最近20条，CLI版本）
 - 🔄 使用 Open-Meteo 免费 API，无需 API 密钥
 - 🌍 支持全球城市查询
+- 🎨 支持浅色/深色主题（Web UI版本）
 
-## 安装
+## 🏗️ 技术栈
+
+### CLI 版本
+- **Python 3** - 编程语言
+- **requests** - HTTP 请求库
+
+### Web UI 版本
+- **Vue 3** - 渐进式前端框架
+- **Vite** - 构建工具
+- **Tailwind CSS** - 原子化 CSS 框架
+- **Pinia** - 状态管理
+- **Axios** - HTTP 客户端
+- **Lucide Vue** - 图标库
+
+## 🚀 快速开始
+
+### 1. 克隆项目
 
 ```bash
-# 克隆项目
 git clone <repository-url>
 cd openClaw-test-prj
+```
 
-# 安装依赖
+### 2. 安装依赖
+
+#### CLI 版本
+```bash
 pip install -r requirements.txt
 ```
 
-## 使用方法
+#### Web UI 版本
+```bash
+cd web
+npm install
+```
 
-### 查询天气
+## 📖 使用方法
 
+### CLI 版本
+
+#### 查询天气
 ```bash
 python weather.py 北京
 python weather.py Shanghai
@@ -32,27 +66,56 @@ python weather.py "New York"
 python weather.py Tokyo
 ```
 
-### 查看帮助
-
+#### 查看帮助
 ```bash
 python weather.py --help
 ```
 
-### 查看历史记录
-
+#### 查看历史记录
 ```bash
 python weather.py --history
 python weather.py -H
 ```
 
-### 清除历史记录
-
+#### 清除历史记录
 ```bash
 python weather.py --clear
 ```
 
-## 输出示例
+### Web UI 版本
 
+#### 启动开发服务器
+```bash
+cd web
+npm run dev
+```
+
+#### 构建生产版本
+```bash
+cd web
+npm run build
+```
+
+#### 预览生产版本
+```bash
+cd web
+npm run preview
+```
+
+## 📱 运行命令汇总
+
+| 命令 | 说明 |
+|------|------|
+| `python weather.py <城市>` | 查询指定城市天气 |
+| `python weather.py --history` | 查看历史记录 |
+| `python weather.py --clear` | 清除历史记录 |
+| `python weather.py --help` | 查看帮助 |
+| `cd web && npm run dev` | 启动 Web UI 开发服务器 |
+| `cd web && npm run build` | 构建 Web UI 生产版本 |
+
+## 📊 输出示例
+
+### CLI 输出
 ```
 🔍 正在查询 北京 天气...
 
@@ -67,7 +130,6 @@ python weather.py --clear
 ```
 
 ### 历史记录输出
-
 ```
 📜 历史查询记录
 ==================================================
@@ -77,7 +139,7 @@ python weather.py --clear
 ==================================================
 ```
 
-## API 说明
+## 🔌 API 说明
 
 本项目使用 [Open-Meteo](https://open-meteo.com/) 免费天气 API，无需注册 API 密钥。
 
@@ -105,14 +167,7 @@ python weather.py --clear
 
 更多 API 详情请参考 [Open-Meteo Documentation](https://open-meteo.com/en/docs)。
 
-## 技术说明
-
-- 使用 `requests` 库进行 HTTP 请求
-- 历史记录保存在本地 `history.json` 文件中
-- 支持中文和英文城市名查询
-- 自动检测系统时区
-
-## 贡献指南
+## 🤝 贡献指南
 
 欢迎贡献代码！请遵循以下步骤：
 
@@ -128,6 +183,6 @@ python weather.py --clear
 - 添加新功能时请更新文档
 - 测试通过后再提交 PR
 
-## 许可证
+## 📄 许可证
 
 MIT License
